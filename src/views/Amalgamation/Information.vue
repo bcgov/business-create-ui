@@ -54,6 +54,8 @@
         class="mt-5"
         @valid="amalgamatingBusinessesValid=$event"
       />
+
+      <ConfirmBusinesses class="mt-3" />
     </section>
 
     <!-- Resulting Business Name and Type -->
@@ -96,6 +98,7 @@ import { RouteNames } from '@/enums'
 import { CorrectNameOptions } from '@bcrs-shared-components/enums'
 import { ExpandableHelp } from '@bcrs-shared-components/expandable-help'
 import AmalgamatingBusinesses from '@/components/Amalgamation/AmalgamatingBusinesses.vue'
+import ConfirmBusinesses from '@/components/Amalgamation/ConfirmBusinesses.vue'
 import ResultingBusinessName from '@/components/Amalgamation/ResultingBusinessName.vue'
 import BusinessTypeHelp from '@/components/Amalgamation/BusinessTypeHelp.vue'
 
@@ -103,11 +106,13 @@ import BusinessTypeHelp from '@/components/Amalgamation/BusinessTypeHelp.vue'
   components: {
     AmalgamatingBusinesses,
     BusinessTypeHelp,
+    ConfirmBusinesses,
     ExpandableHelp,
     ResultingBusinessName
   }
 })
 export default class AmalgamationInformation extends Mixins(CommonMixin, NameRequestMixin) {
+  @Getter(useStore) getAmalgamatingBusinessesConfirmed!: boolean
   @Getter(useStore) getAmalgamatingBusinessesValid!: boolean
   @Getter(useStore) getCorrectNameOption!: CorrectNameOptions
   @Getter(useStore) getNameTranslationsValid!: boolean
@@ -125,6 +130,7 @@ export default class AmalgamationInformation extends Mixins(CommonMixin, NameReq
   /** Array of valid components. Must match validFlags below. */
   readonly validComponents = [
     'amalgamating-businesses',
+    'confirm-businesses',
     'resulting-business-name'
   ]
 
@@ -137,6 +143,7 @@ export default class AmalgamationInformation extends Mixins(CommonMixin, NameReq
   get validFlags (): object {
     return {
       validAmalgamatingBusinesses: this.getAmalgamatingBusinessesValid,
+      validConfirmBusinesses: this.getAmalgamatingBusinessesConfirmed,
       validResultingBusinessName: this.getResultingBusinessNameValid
     }
   }

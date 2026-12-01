@@ -69,6 +69,7 @@ export type AmalgamatingBusinessIF = AmalgamatingLearIF | AmalgamatingForeignIF 
 /** State interface for amalgamation-specific data. */
 export interface AmalgamationStateIF {
   amalgamatingBusinesses: Array<AmalgamatingBusinessIF>
+  amalgamatingBusinessesConfirmed: boolean // UI safeguard: user acknowledged amalgamating businesses become historical
   amalgamatingBusinessesValid: boolean
   courtApproval: boolean
   courtApprovalValid: boolean

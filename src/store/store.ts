@@ -717,12 +717,14 @@ export const useStore = defineStore('store', {
       if (this.isAmalgamationFilingRegular) {
         return (
           this.getAmalgamatingBusinessesValid &&
+          this.getAmalgamatingBusinessesConfirmed &&
           !!this.getCorrectNameOption &&
           this.getNameTranslationsValid
         )
       } else {
         return (
           this.getAmalgamatingBusinessesValid &&
+          this.getAmalgamatingBusinessesConfirmed &&
           // NB - this is the only valid Correct Name Option for short-form amalgamations:
           (this.getCorrectNameOption === CorrectNameOptions.CORRECT_AML_ADOPT)
           // NB - there are no name translations for short-form amalgamations
@@ -992,6 +994,11 @@ export const useStore = defineStore('store', {
     /** The amalgamating businesses. */
     getAmalgamatingBusinesses (): Array<AmalgamatingBusinessIF> {
       return this.stateModel.amalgamation.amalgamatingBusinesses
+    },
+
+    /** Whether the user confirmed the amalgamating businesses. */
+    getAmalgamatingBusinessesConfirmed (): boolean {
+      return this.stateModel.amalgamation.amalgamatingBusinessesConfirmed
     },
 
     /** The amalgamating businesses validity. */
@@ -1558,6 +1565,10 @@ export const useStore = defineStore('store', {
     /** Deletes item at specified index from amalgamating businesses list. */
     spliceAmalgamatingBusiness (index: number) {
       this.stateModel.amalgamation.amalgamatingBusinesses.splice(index, 1)
+      if (!this.stateModel.ignoreChanges) this.stateModel.haveChanges = true
+    },
+    setAmalgamatingBusinessesConfirmed (confirmed: boolean) {
+      this.stateModel.amalgamation.amalgamatingBusinessesConfirmed = confirmed
       if (!this.stateModel.ignoreChanges) this.stateModel.haveChanges = true
     },
     setAmalgamatingBusinessesValid (valid: boolean) {

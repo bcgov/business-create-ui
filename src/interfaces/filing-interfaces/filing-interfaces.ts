@@ -47,6 +47,7 @@ export interface AmalgamationFilingIF {
   }
   amalgamationApplication: {
     amalgamatingBusinesses: AmalgamatingBusinessIF[]
+    amalgamatingBusinessesConfirmed?: boolean // only used by UI for save and resume
     courtApproval: boolean
     type: AmalgamationTypes
     nameRequest: NameRequestFilingIF

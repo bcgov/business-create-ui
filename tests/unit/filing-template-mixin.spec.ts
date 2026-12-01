@@ -900,6 +900,7 @@ describe('Amalgamation Filing', () => {
 
   afterEach(() => {
     wrapper.destroy()
+    store.setAmalgamatingBusinessesConfirmed(false)
   })
 
   it('includes the completing party name as certifiedBy when entered', () => {
@@ -985,5 +986,33 @@ describe('Amalgamation Filing', () => {
     expect(entry.identifier).toBe('A1234567')
     expect(entry.foreignJurisdiction).toBeUndefined()
     expect(entry.legalName).toBeUndefined()
+  })
+
+  it('includes amalgamatingBusinessesConfirmed in the built filing', () => {
+    store.setAmalgamatingBusinessesConfirmed(true)
+    expect(wrapper.vm.buildAmalgamationFiling().amalgamationApplication.amalgamatingBusinessesConfirmed).toBe(true)
+
+    store.setAmalgamatingBusinessesConfirmed(false)
+    expect(wrapper.vm.buildAmalgamationFiling().amalgamationApplication.amalgamatingBusinessesConfirmed).toBe(false)
+  })
+
+  it('restores amalgamatingBusinessesConfirmed from a draft', async () => {
+    await wrapper.vm.parseAmalgamationDraft({
+      header: { filingId: 123 },
+      amalgamationApplication: {
+        nameRequest: { legalType: CorpTypeCd.BENEFIT_COMPANY },
+        amalgamatingBusinessesConfirmed: true
+      }
+    })
+    expect(store.getAmalgamatingBusinessesConfirmed).toBe(true)
+  })
+
+  it('defaults amalgamatingBusinessesConfirmed to false for a legacy draft', async () => {
+    store.setAmalgamatingBusinessesConfirmed(true) // prove the parse resets it
+    await wrapper.vm.parseAmalgamationDraft({
+      header: { filingId: 123 },
+      amalgamationApplication: { nameRequest: { legalType: CorpTypeCd.BENEFIT_COMPANY } }
+    })
+    expect(store.getAmalgamatingBusinessesConfirmed).toBe(false)
   })
 })

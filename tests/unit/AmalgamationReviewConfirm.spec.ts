@@ -357,11 +357,66 @@ describe('Amalgamation Review Confirm — short-form error highlighting', () => 
     wrapper.destroy()
   })
 
-  it('hides the message when the amalgamating businesses table is valid', () => {
+  it('hides the message when the amalgamating businesses table is valid and confirmed', () => {
     const wrapper = buildWrapper({
-      amalgamation: { type: AmalgamationTypes.VERTICAL, amalgamatingBusinessesValid: true }
+      amalgamation: {
+        type: AmalgamationTypes.VERTICAL,
+        amalgamatingBusinessesValid: true,
+        amalgamatingBusinessesConfirmed: true
+      }
     })
     expect(wrapper.find('.amalgamating-businesses-invalid-message').exists()).toBe(false)
+    wrapper.destroy()
+  })
+
+  it('shows the unfinished-step message when businesses are valid but not confirmed', () => {
+    const wrapper = buildWrapper({
+      amalgamation: {
+        type: AmalgamationTypes.VERTICAL,
+        amalgamatingBusinessesValid: true,
+        amalgamatingBusinessesConfirmed: false
+      }
+    })
+    expect(wrapper.find('.amalgamating-businesses-invalid-message').exists()).toBe(true)
+    wrapper.destroy()
+  })
+
+  it('hides the Confirm Businesses row when not confirmed', () => {
+    const wrapper = buildWrapper({
+      amalgamation: {
+        type: AmalgamationTypes.VERTICAL,
+        amalgamatingBusinessesValid: true,
+        amalgamatingBusinessesConfirmed: false
+      }
+    })
+    expect(wrapper.find('#confirm-businesses-summary').exists()).toBe(false)
+    wrapper.destroy()
+  })
+
+  it('shows the Confirm Businesses row when confirmed', () => {
+    const wrapper = buildWrapper({
+      amalgamation: {
+        type: AmalgamationTypes.VERTICAL,
+        amalgamatingBusinessesValid: true,
+        amalgamatingBusinessesConfirmed: true
+      }
+    })
+    const row = wrapper.find('#confirm-businesses-summary')
+    expect(row.exists()).toBe(true)
+    expect(row.text()).toContain('Business Corporations Act')
+    wrapper.destroy()
+  })
+
+  it('shows the Confirm row and the error state together when confirmed but businesses are invalid', () => {
+    const wrapper = buildWrapper({
+      amalgamation: {
+        type: AmalgamationTypes.VERTICAL,
+        amalgamatingBusinessesValid: false,
+        amalgamatingBusinessesConfirmed: true
+      }
+    })
+    expect(wrapper.find('#confirm-businesses-summary').exists()).toBe(true)
+    expect(wrapper.find('.amalgamating-businesses-invalid-message').exists()).toBe(true)
     wrapper.destroy()
   })
 })
