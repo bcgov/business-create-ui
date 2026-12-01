@@ -5,6 +5,7 @@ import AmalgamatingBusinesses from '@/components/Amalgamation/AmalgamatingBusine
 import { ExpandableHelp } from '@bcrs-shared-components/expandable-help'
 import ResultingBusinessName from '@/components/Amalgamation/ResultingBusinessName.vue'
 import BusinessTypeHelp from '@/components/Amalgamation/BusinessTypeHelp.vue'
+import ConfirmBusinesses from '@/components/Amalgamation/ConfirmBusinesses.vue'
 import { AmalgamationTypes, FilingTypes } from '@bcrs-shared-components/enums'
 import { CorpTypeCd } from '@bcrs-shared-components/corp-type-module'
 import { AuthorizationRoles } from '@/enums'
@@ -78,6 +79,7 @@ for (const test of amalgamationBusinessInfo) {
       expect(section.find('header h2').text()).toBe('Amalgamating Businesses')
       expect(section.find('p').text()).toContain('Add the amalgamating businesses to the list.')
       expect(section.findComponent(AmalgamatingBusinesses).exists()).toBe(true)
+      expect(section.findComponent(ConfirmBusinesses).exists()).toBe(true)
     })
 
     it('displays the Resulting Business Name and Type section', () => {
@@ -86,6 +88,19 @@ for (const test of amalgamationBusinessInfo) {
       expect(section.findComponent(ExpandableHelp).exists()).toBe(true)
       expect(section.findComponent(BusinessTypeHelp).exists()).toBe(true)
       expect(section.findComponent(ResultingBusinessName).exists()).toBe(true)
+    })
+
+    it('validates the Confirm Businesses checkbox between businesses and name', () => {
+      expect(wrapper.vm.validComponents).toEqual([
+        'amalgamating-businesses',
+        'confirm-businesses',
+        'resulting-business-name'
+      ])
+      expect(Object.keys(wrapper.vm.validFlags)).toEqual([
+        'validAmalgamatingBusinesses',
+        'validConfirmBusinesses',
+        'validResultingBusinessName'
+      ])
     })
   })
 }
@@ -125,6 +140,7 @@ for (const test of amalgamationBusinessInfo) {
       expect(section.find('header h2').text()).toBe('Amalgamating Businesses')
       expect(section.find('p').text()).toContain('Add the primary business and the amalgamating businesses below.')
       expect(section.findComponent(AmalgamatingBusinesses).exists()).toBe(true)
+      expect(section.findComponent(ConfirmBusinesses).exists()).toBe(true)
     })
 
     it('displays the Resulting Business Name and Type section', () => {
@@ -177,6 +193,7 @@ for (const test of amalgamationBusinessInfo) {
       expect(section.find('header h2').text()).toBe('Amalgamating Businesses')
       expect(section.find('p').text()).toContain('Add the holding business and the amalgamating businesses below.')
       expect(section.findComponent(AmalgamatingBusinesses).exists()).toBe(true)
+      expect(section.findComponent(ConfirmBusinesses).exists()).toBe(true)
     })
 
     it('displays the Resulting Business Name and Type section', () => {

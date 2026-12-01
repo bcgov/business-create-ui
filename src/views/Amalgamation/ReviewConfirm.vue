@@ -35,10 +35,10 @@
         />
         <div
           class="pa-4"
-          :class="{ 'invalid-section': !getAmalgamatingBusinessesValid }"
+          :class="{ 'invalid-section': !isAmalgamatingBusinessesSectionValid }"
         >
           <div
-            v-if="!getAmalgamatingBusinessesValid"
+            v-if="!isAmalgamatingBusinessesSectionValid"
             class="amalgamating-businesses-invalid-message pb-3"
           >
             <v-icon color="error">
@@ -54,7 +54,37 @@
               Return to this step to finish it
             </router-link>
           </div>
+
           <BusinessTableSummary />
+
+          <template v-if="getAmalgamatingBusinessesConfirmed">
+            <v-divider />
+
+            <v-row
+              id="confirm-businesses-summary"
+              no-gutters
+              class="pt-6 pb-2"
+            >
+              <v-col
+                cols="12"
+                sm="3"
+                class="pl-2 pr-4"
+              >
+                <label class="font-weight-bold">Confirm Businesses</label>
+              </v-col>
+              <v-col
+                cols="12"
+                sm="9"
+                class="pr-8"
+              >
+                <p class="ma-0 confirm-businesses-stmt">
+                  I confirm the businesses listed above are correct, and I understand that all of the
+                  amalgamating businesses will become historical, with historical businesses permanently
+                  ceasing to be incorporated companies under the <em>Business Corporations Act</em>.
+                </p>
+              </v-col>
+            </v-row>
+          </template>
         </div>
       </v-card>
 
@@ -414,6 +444,7 @@ export default class AmalgamationReviewConfirm extends Vue {
   readonly IsAuthorized = IsAuthorized
   readonly RouteNames = RouteNames
 
+  @Getter(useStore) getAmalgamatingBusinessesConfirmed!: boolean
   @Getter(useStore) getAmalgamatingBusinessesValid!: boolean
   @Getter(useStore) getAmalgamationCourtApprovalValid!: boolean
   @Getter(useStore) getBusinessContact!: ContactPointIF
@@ -505,6 +536,11 @@ export default class AmalgamationReviewConfirm extends Vue {
       `history of filings for this ${this.getEntityDescription}.`
   }
 
+  /** Whether the Amalgamating Businesses section is valid (businesses valid AND confirmed). */
+  get isAmalgamatingBusinessesSectionValid (): boolean {
+    return (this.getAmalgamatingBusinessesValid && this.getAmalgamatingBusinessesConfirmed)
+  }
+
   /** Is true when staff have not entered the completing party's name. */
   get isCompletingPartyInvalid (): boolean {
     return (
@@ -570,5 +606,9 @@ h2::before {
   /* Increment "header-counter" by 1 */
   counter-increment: header-counter;
   content: counter(header-counter) '. ';
+}
+
+.confirm-businesses-stmt {
+  color: $gray7;
 }
 </style>

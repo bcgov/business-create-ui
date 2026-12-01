@@ -29,6 +29,7 @@ import { IsAuthorized } from '@/utils'
 export default class FilingTemplateMixin extends Mixins(AmalgamationMixin, DateMixin) {
   // @Getter(useStore) getAddPeopleAndRoleStep!: PeopleAndRoleIF
   @Getter(useStore) getAffidavitStep!: UploadAffidavitIF
+  @Getter(useStore) getAmalgamatingBusinessesConfirmed!: boolean
   @Getter(useStore) getAmalgamationCourtApproval!: boolean
   @Getter(useStore) getAmalgamationType!: AmalgamationTypes
   @Getter(useStore) getBusinessContact!: ContactPointIF
@@ -85,6 +86,7 @@ export default class FilingTemplateMixin extends Mixins(AmalgamationMixin, DateM
   @Getter(useStore) isEntitySoleProp!: boolean
 
   @Action(useStore) setAffidavit!: (x: UploadAffidavitIF) => void
+  @Action(useStore) setAmalgamatingBusinessesConfirmed!: (x: boolean) => void
   @Action(useStore) setAmalgamationType!: (x: AmalgamationTypes) => void
   // @Action(useStore) setAmalgamatingBusinesses!: (x: Array<any>) => void
   @Action(useStore) setAmalgamationCourtApproval!: (x: boolean) => void
@@ -167,6 +169,7 @@ export default class FilingTemplateMixin extends Mixins(AmalgamationMixin, DateM
       },
       amalgamationApplication: {
         amalgamatingBusinesses: this.getAmalgamatingBusinesses,
+        amalgamatingBusinessesConfirmed: this.getAmalgamatingBusinessesConfirmed,
         type: this.getAmalgamationType,
         nameRequest: {
           legalType: this.getEntityType
@@ -322,6 +325,10 @@ export default class FilingTemplateMixin extends Mixins(AmalgamationMixin, DateM
         confirmEmail: draftFiling.amalgamationApplication.contactPoint.email
       })
     }
+
+    this.setAmalgamatingBusinessesConfirmed(
+      draftFiling.amalgamationApplication.amalgamatingBusinessesConfirmed === true
+    )
 
     // restore the Amalgamating Businesses
     if (draftFiling.amalgamationApplication.amalgamatingBusinesses) {

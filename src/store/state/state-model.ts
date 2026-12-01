@@ -223,6 +223,7 @@ export const stateModel: StateModelIF = {
   amalgamation: {
     amalgamatingBusinesses: [],
     amalgamatingBusinessesValid: false,
+    amalgamatingBusinessesConfirmed: false,
     courtApproval: null,
     courtApprovalValid: false,
     type: null
