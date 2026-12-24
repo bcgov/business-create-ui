@@ -343,8 +343,8 @@ export default class PeopleAndRoles extends Mixins(PeopleRolesMixin) {
   /** The blurb (a short-form amalgamation names the business whose directors are adopted). */
   get blurb (): string {
     if (this.isShortFormAmalgamation) {
-      return `The resulting business will adopt the following Directors of the ${this.shortFormBusiness} ` +
-        'business in this amalgamation.'
+      return `The resulting company will adopt the following Directors of the ${this.shortFormBusiness} ` +
+        'company in this amalgamation.'
     }
     return (!Array.isArray(this.getPeopleAndRolesResource.blurb) && this.getPeopleAndRolesResource.blurb)
   }

@@ -74,12 +74,12 @@ const INCORPORATION_LABELS: Record<string, string> = {
 
 /** Labels for the amalgamation application properties the API can report on (without a nested record). */
 const AMALGAMATION_LABELS: Record<string, string> = {
-  amalgamatingBusinesses: 'Amalgamating businesses',
+  amalgamatingBusinesses: 'Amalgamating companies',
   contactPoint: 'Contact information',
   cooperative: 'Cooperative documents',
   courtApproval: 'Court approval',
   courtOrder: 'Court order',
-  nameRequest: 'Resulting business name',
+  nameRequest: 'Resulting company name',
   nameTranslations: 'Name translation',
   offices: 'Offices',
   parties: 'Parties',
@@ -94,9 +94,9 @@ const AMALGAMATION_LABELS: Record<string, string> = {
 
 /** Labels for the roles of an amalgamating business. */
 const AMALGAMATING_BUSINESS_LABELS: Record<string, string> = {
-  amalgamating: 'Amalgamating business',
-  holding: 'Holding business',
-  primary: 'Primary business'
+  amalgamating: 'Amalgamating company',
+  holding: 'Holding company',
+  primary: 'Primary company'
 }
 
 /** Labels for the filing header properties the API can report on. */
@@ -239,13 +239,13 @@ function officesLabel (segments: string[]): string {
 /**
  * Describes the amalgamating business at the given index of the amalgamation application, by role and name.
  * @example "Holding business (BC1234567)"
- * @example "Amalgamating business (Foreign Co Ltd)"
- * @example "Amalgamating business 2" (when the filing is not available)
+ * @example "Amalgamating company (Foreign Co Ltd)"
+ * @example "Amalgamating company 2" (when the filing is not available)
  */
 function amalgamatingBusinessLabel (filing: any, index: number): string {
   const businesses = filingSection(filing, 'amalgamationApplication')?.amalgamatingBusinesses
   const business = Array.isArray(businesses) ? businesses[index] : undefined
-  const role = AMALGAMATING_BUSINESS_LABELS[business?.role] || 'Amalgamating business'
+  const role = AMALGAMATING_BUSINESS_LABELS[business?.role] || 'Amalgamating company'
   const name = business?.legalName || business?.identifier
   return name ? `${role} (${name})` : `${role} ${index + 1}`
 }

@@ -60,7 +60,7 @@ for (const test of amalgamationRegularBusinessInfo) {
 
       const helpSection = wrapper.findAll('section').at(1)
       expect(helpSection.find('header h2').text()).toBe('Share Structure Help')
-      expect(helpSection.find('p').text()).toContain('An amalgamated business must issue shares.')
+      expect(helpSection.find('p').text()).toContain('An amalgamated company must issue shares.')
       expect(helpSection.find('p').text()).toContain('These shares represent ownership interest in')
     })
 

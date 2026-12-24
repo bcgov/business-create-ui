@@ -31,7 +31,7 @@
           <v-icon v-else>
             mdi-circle-small
           </v-icon>
-          <span class="rule-item-txt">Primary business whose shares are not to be cancelled</span>
+          <span class="rule-item-txt">Primary company whose shares are not to be cancelled</span>
         </li>
 
         <li v-if="isAmalgamationFilingVertical">
@@ -52,7 +52,7 @@
           <v-icon v-else>
             mdi-circle-small
           </v-icon>
-          <span class="rule-item-txt">The holding business</span>
+          <span class="rule-item-txt">The holding company</span>
         </li>
 
         <li>
@@ -73,7 +73,7 @@
           <v-icon v-else>
             mdi-circle-small
           </v-icon>
-          <span class="rule-item-txt">Amalgamating businesses</span>
+          <span class="rule-item-txt">Amalgamating companies</span>
         </li>
       </ul>
     </section>
@@ -88,7 +88,7 @@
         @click="isAddingAmalgamatingBusiness = true"
       >
         <v-icon>mdi-domain-plus</v-icon>
-        <span>Add an Amalgamating Business</span>
+        <span>Add an Amalgamating Company</span>
       </v-btn>
 
       <v-btn
@@ -101,7 +101,7 @@
         @click="isAddingAmalgamatingForeignBusiness = true"
       >
         <v-icon>mdi-domain-plus</v-icon>
-        <span>Add an Amalgamating Foreign Business</span>
+        <span>Add an Amalgamating Foreign Company</span>
       </v-btn>
     </div>
 
@@ -176,7 +176,7 @@
               cols="12"
               sm="3"
             >
-              <label>Add a Foreign Business</label>
+              <label>Add a Foreign Company</label>
             </v-col>
             <v-col
               cols="12"
@@ -197,7 +197,7 @@
                 id="foreign-business-legal-name"
                 v-model="legalName"
                 filled
-                label="Business' full legal name in home jurisdiction"
+                label="Company's full legal name in home jurisdiction"
                 :rules="foreignBusinessLegalNameRules"
               />
             </v-col>
@@ -693,9 +693,9 @@ export default class AmalgamatingBusinesses extends Mixins(AmalgamationMixin, Co
   }
 
   private showUnableToAddBusinessDialog (): void {
-    this.errorDialogTitle = 'Unable to add business'
-    this.errorDialogText = 'The business you selected could not be added to this filing. This is ' +
-      'likely because that business has not been moved to the modernized system yet.<br><br> Please ' +
+    this.errorDialogTitle = 'Unable to add company'
+    this.errorDialogText = 'The company you selected could not be added to this filing. This is ' +
+      'likely because that company has not been moved to the modernized system yet.<br><br> Please ' +
       'contact us:'
     this.errorDialog = true
   }

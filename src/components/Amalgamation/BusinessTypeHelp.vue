@@ -2,7 +2,7 @@
   <section class="business-type-help mt-0">
     <header>
       <h3 class="text-center">
-        Help with Resulting Business Type
+        Help with Resulting Company Type
       </h3>
       <div class="mt-6">
         <p class="ml-1">

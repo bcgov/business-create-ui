@@ -20,7 +20,7 @@ describe('Business Table Summary', () => {
     // verify table headers
     const th = bts.findAll('thead tr > th')
     expect(th.length).toBe(3)
-    expect(th.at(0).text()).toBe('Business Name')
+    expect(th.at(0).text()).toBe('Company Name')
     expect(th.at(1).text()).toBe('Mailing Address')
     expect(th.at(2).text()).toBe('Role')
 
@@ -28,7 +28,7 @@ describe('Business Table Summary', () => {
     const td = bts.findAll('tbody tr > td')
     expect(td.length).toBe(1)
     expect(td.at(0).attributes('colspan')).toBe('3')
-    expect(td.at(0).text()).toBe('No businesses added')
+    expect(td.at(0).text()).toBe('No companies added')
 
     wrapper.destroy()
   })
@@ -163,7 +163,7 @@ describe('Business Table Summary', () => {
       // verify table headers
       const th = bts.findAll('thead tr > th')
       expect(th.length).toBe(3)
-      expect(th.at(0).text()).toBe('Business Name')
+      expect(th.at(0).text()).toBe('Company Name')
       expect(th.at(1).text()).toBe('Mailing Address')
       expect(th.at(2).text()).toBe('Role')
 
@@ -185,20 +185,20 @@ describe('Business Table Summary', () => {
         }
 
         if (business.role === AmlRoles.AMALGAMATING) {
-          expect(td.at(2).text()).toBe('Amalgamating Business')
+          expect(td.at(2).text()).toBe('Amalgamating Company')
         }
         if (business.role === AmlRoles.HOLDING) {
-          expect(td.at(2).text()).toBe('Holding Business')
+          expect(td.at(2).text()).toBe('Holding Company')
         }
         if (business.role === AmlRoles.PRIMARY) {
-          expect(td.at(2).text()).toBe('Primary Business')
+          expect(td.at(2).text()).toBe('Primary Company')
         }
       }
 
       if ((business.type === AmlTypes.FOREIGN)) {
         expect(td.at(0).text()).toBe(business.legalName)
         expect(td.at(1).text()).toBe(business.expectedJurisdiction)
-        expect(td.at(2).text()).toBe('Amalgamating Business')
+        expect(td.at(2).text()).toBe('Amalgamating Company')
       }
 
       if ((business.type === AmlTypes.COLIN)) {
@@ -214,7 +214,7 @@ describe('Business Table Summary', () => {
           expect(td.at(1).text()).toContain('Canada')
         }
 
-        expect(td.at(2).text()).toBe('Amalgamating Business')
+        expect(td.at(2).text()).toBe('Amalgamating Company')
       }
 
       wrapper.destroy()
@@ -251,7 +251,7 @@ describe('Business Table Summary', () => {
 
     const rows = wrapper.findAll('#business-table-summary tbody tr')
     expect(rows.at(0).find('.business-name').text()).toContain('Holding Business')
-    expect(rows.at(0).find('.business-role strong').text()).toBe('Holding Business')
+    expect(rows.at(0).find('.business-role strong').text()).toBe('Holding Company')
     expect(rows.at(1).find('.business-role strong').exists()).toBe(false)
     wrapper.destroy()
   })

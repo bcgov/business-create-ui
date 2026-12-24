@@ -220,7 +220,7 @@ describe('People And Roles component - Amalgamation Short form', () => {
     store.stateModel.addPeopleAndRoleStep.orgPeople = []
     const wrapper = wrapperFactory()
     expect(wrapper.find('.blurb-para').text())
-      .toContain('The resulting business will adopt the following Directors of the primary business')
+      .toContain('The resulting company will adopt the following Directors of the primary company')
     expect(wrapper.find('.rule-item-txt').text()).toContain('Complete Director information')
     wrapper.destroy()
     resetShortFormFiling()
@@ -230,7 +230,7 @@ describe('People And Roles component - Amalgamation Short form', () => {
     setShortFormFiling()
     store.stateModel.amalgamation.type = AmalgamationTypes.VERTICAL
     const wrapper = wrapperFactory()
-    expect(wrapper.find('.blurb-para').text()).toContain('Directors of the holding business')
+    expect(wrapper.find('.blurb-para').text()).toContain('Directors of the holding company')
     wrapper.destroy()
     resetShortFormFiling()
   })

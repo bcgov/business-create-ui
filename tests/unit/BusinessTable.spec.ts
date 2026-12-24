@@ -24,8 +24,8 @@ describe('Business Table - display', () => {
     const th = table.findAll('thead tr > th')
     expect(th.length).toBe(6)
     expect(th.at(0).text()).toBe('')
-    expect(th.at(1).text()).toBe('Business Name and Number')
-    expect(th.at(2).text()).toBe('Business Type')
+    expect(th.at(1).text()).toBe('Company Name and Number')
+    expect(th.at(2).text()).toBe('Company Type')
     expect(th.at(3).text()).toBe('Mailing Address or Jurisdiction')
     expect(th.at(4).text()).toBe('Role')
     expect(th.at(5).text()).toBe('')
@@ -34,7 +34,7 @@ describe('Business Table - display', () => {
     const td = table.findAll('tbody tr > td')
     expect(td.length).toBe(1)
     expect(td.at(0).attributes('colspan')).toBe('6')
-    expect(td.at(0).text()).toBe('No businesses added')
+    expect(td.at(0).text()).toBe('No companies added')
 
     wrapper.destroy()
   })
@@ -217,8 +217,8 @@ describe('Business Table - display', () => {
       const th = table.findAll('thead tr > th')
       expect(th.length).toBe(6)
       expect(th.at(0).text()).toBe('')
-      expect(th.at(1).text()).toBe('Business Name and Number')
-      expect(th.at(2).text()).toBe('Business Type')
+      expect(th.at(1).text()).toBe('Company Name and Number')
+      expect(th.at(2).text()).toBe('Company Type')
       expect(th.at(3).text()).toBe('Mailing Address or Jurisdiction')
       expect(th.at(4).text()).toBe('Role')
       expect(th.at(5).text()).toBe('')
@@ -249,13 +249,13 @@ describe('Business Table - display', () => {
         }
 
         if (business.role === AmlRoles.AMALGAMATING) {
-          expect(td.at(4).text()).toBe('Amalgamating Business')
+          expect(td.at(4).text()).toBe('Amalgamating Company')
         }
         if (business.role === AmlRoles.HOLDING) {
-          expect(td.at(4).text()).toBe('Holding Business')
+          expect(td.at(4).text()).toBe('Holding Company')
         }
         if (business.role === AmlRoles.PRIMARY) {
-          expect(td.at(4).text()).toBe('Primary Business')
+          expect(td.at(4).text()).toBe('Primary Company')
         }
 
         expect(td.at(0).exists()).toBe(true) // see separate BusinessTableStatus tests
@@ -271,7 +271,7 @@ describe('Business Table - display', () => {
         expect(td.at(1).text()).toContain(business.identifier)
         expect(td.at(2).text()).toBe(business.expectedBusinessType)
         expect(td.at(3).text()).toBe(business.expectedJurisdiction)
-        expect(td.at(4).text()).toBe('Amalgamating Business')
+        expect(td.at(4).text()).toBe('Amalgamating Company')
         expect(td.at(0).exists()).toBe(true) // status
         expect(td.at(5).find('.v-btn').exists()).toBe(true)
       }
@@ -293,7 +293,7 @@ describe('Business Table - display', () => {
           expect(td.at(3).text()).toBe('Affiliate to view')
         }
 
-        expect(td.at(4).text()).toBe('Amalgamating Business')
+        expect(td.at(4).text()).toBe('Amalgamating Company')
         expect(td.at(0).exists()).toBe(true) // status
         expect(td.at(5).find('.v-btn').exists()).toBe(true)
       }
@@ -423,7 +423,7 @@ describe('Business Table - primary/holding business presentation', () => {
       expect.stringContaining('Third Business'),
       expect.stringContaining('First Business')
     ])
-    expect(businessRows().at(0).find('.business-role strong').text()).toBe('Primary Business')
+    expect(businessRows().at(0).find('.business-role strong').text()).toBe('Primary Company')
 
     await businessRows().at(2).find('.remove-btn').trigger('click')
     await wrapper.vm.$nextTick()

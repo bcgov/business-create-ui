@@ -35,7 +35,7 @@
         </header>
 
         <p>
-          An amalgamated business must issue shares. These shares represent ownership interest in
+          An amalgamated company must issue shares. These shares represent ownership interest in
           the company and give the shareholder a say in how the company is being run. For most
           small companies starting out, a simple share structure with just one class of shares (and
           no series) is typical.

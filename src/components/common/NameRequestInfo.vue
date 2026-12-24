@@ -93,7 +93,7 @@
             sm="3"
             class="pt-1 pr-4"
           >
-            <label>Resulting Business Name</label>
+            <label>Resulting Company Name</label>
           </v-col>
 
           <v-col
@@ -111,7 +111,7 @@
               sm="3"
               class="pr-4 mt-8"
             >
-              <label>Resulting Business Type</label>
+              <label>Resulting Company Type</label>
             </v-col>
 
             <v-col
@@ -142,7 +142,7 @@
             sm="3"
             class="pt-1 pr-4"
           >
-            <label>Resulting Business Name</label>
+            <label>Resulting Company Name</label>
           </v-col>
 
           <v-col
@@ -174,7 +174,7 @@
             sm="3"
             class="pr-4 mt-8"
           >
-            <label>Resulting Business Type</label>
+            <label>Resulting Company Type</label>
           </v-col>
 
           <v-col

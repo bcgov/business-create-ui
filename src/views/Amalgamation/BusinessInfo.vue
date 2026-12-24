@@ -10,12 +10,12 @@
 
         <p v-if="isAmalgamationFilingRegular">
           Enter the Registered Office and Records Office Mailing and Delivery Addresses of the resulting
-          business. All addresses must be located in B.C.
+          company. All addresses must be located in B.C.
         </p>
 
         <p v-if="isAmalgamationFilingHorizontal || isAmalgamationFilingVertical">
-          The resulting business will adopt the following Registered Office and Records Office Mailing and
-          Delivery Addresses of the {{ isAmalgamationFilingHorizontal ? 'primary' : 'holding' }} business
+          The resulting company will adopt the following Registered Office and Records Office Mailing and
+          Delivery Addresses of the {{ isAmalgamationFilingHorizontal ? 'primary' : 'holding' }} company
           in this amalgamation.
         </p>
       </header>
@@ -46,7 +46,7 @@
           <p>
             <strong>Important: </strong>To update the registered office and records office addresses, save
             this draft application and visit the {{ isAmalgamationFilingHorizontal ? 'primary' : 'holding' }}
-            business' dashboard. Make the address changes there and come back to this application.
+            company's dashboard. Make the address changes there and come back to this application.
           </p>
         </MessageBox>
 
@@ -76,17 +76,17 @@
       <header id="registered-office-contact-header">
         <h2>Registered Office Contact Information</h2>
         <p v-if="isAmalgamationFilingRegular">
-          Enter the contact information for the resulting business. The BC Business Registry will use this
-          to communicate with the business in the future, including sending documents and notifications.
+          Enter the contact information for the resulting company. The BC Business Registry will use this
+          to communicate with the company in the future, including sending documents and notifications.
         </p>
         <p v-if="isAmalgamationFilingHorizontal">
-          The resulting business will use this contact information adopted from the primary business in this
-          amalgamation. The BC Business Registry will use this to communicate with the business in the future,
+          The resulting company will use this contact information adopted from the primary company in this
+          amalgamation. The BC Business Registry will use this to communicate with the company in the future,
           including sending documents and notifications.
         </p>
         <p v-if="isAmalgamationFilingVertical">
-          The resulting business will use this contact information adopted from the holding business in this
-          amalgamation. The BC Business Registry will use this to communicate with the business in the future,
+          The resulting company will use this contact information adopted from the holding company in this
+          amalgamation. The BC Business Registry will use this to communicate with the company in the future,
           including sending documents and notifications.
         </p>
       </header>

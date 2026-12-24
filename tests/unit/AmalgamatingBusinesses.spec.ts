@@ -224,7 +224,7 @@ describe('Amalgamating Businesses - add amalgamating business', () => {
     expect(addAmalgamatingButton.classes()).not.toContain('v-btn--disabled')
 
     // verify Add button and click it
-    expect(addAmalgamatingButton.text()).toBe('Add an Amalgamating Business')
+    expect(addAmalgamatingButton.text()).toBe('Add an Amalgamating Company')
     await addAmalgamatingButton.trigger('click')
 
     // verify Add button is now disabled
@@ -395,7 +395,7 @@ describe('Amalgamating Businesses - add amalgamating business', () => {
 
     // verify dialog is displayed
     expect(wrapper.vm.errorDialog).toBe(true)
-    expect(wrapper.vm.errorDialogTitle).toBe('Unable to add business')
+    expect(wrapper.vm.errorDialogTitle).toBe('Unable to add company')
     // expect(wrapper.vm.errorDialogText).toContain('An error occurred.')
 
     vi.resetAllMocks()
@@ -884,7 +884,7 @@ describe('Amalgamating Businesses - add amalgamating COLIN business', () => {
     expect(colinSpy).not.toHaveBeenCalled()
     expect(store.getAmalgamatingBusinesses.length).toBe(0)
     expect(wrapper.vm.errorDialog).toBe(true)
-    expect(wrapper.vm.errorDialogTitle).toBe('Unable to add business')
+    expect(wrapper.vm.errorDialogTitle).toBe('Unable to add company')
   })
 })
 
@@ -914,7 +914,7 @@ describe('Amalgamating Businesses - add amalgamating foreign business', () => {
     expect(addForeignButton.classes()).not.toContain('v-btn--disabled')
 
     // verify Add Foreign button and click it
-    expect(addForeignButton.text()).toBe('Add an Amalgamating Foreign Business')
+    expect(addForeignButton.text()).toBe('Add an Amalgamating Foreign Company')
     await addForeignButton.trigger('click')
 
     // verify Add buttons are now disabled

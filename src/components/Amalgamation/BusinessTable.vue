@@ -4,8 +4,8 @@
       <thead>
         <tr>
           <th />
-          <th>Business Name and Number</th>
-          <th>Business Type</th>
+          <th>Company Name and Number</th>
+          <th>Company Type</th>
           <th>Mailing Address or Jurisdiction</th>
           <th>Role</th>
           <th />
@@ -16,7 +16,7 @@
         <tr v-if="!businesses.length">
           <td colspan="6">
             <p class="text-center">
-              No businesses added
+              No companies added
             </p>
           </td>
         </tr>
@@ -108,13 +108,13 @@
                         v-if="isAmalgamationFilingHorizontal"
                         class="ml-1"
                       >
-                        Mark as Primary Business
+                        Mark as Primary Company
                       </span>
                       <span
                         v-if="isAmalgamationFilingVertical"
                         class="ml-1"
                       >
-                        Mark as Holding Business
+                        Mark as Holding Company
                       </span>
                     </v-list-item-title>
                   </v-list-item>
@@ -249,9 +249,9 @@ export default class BusinessTable extends Mixins(AmalgamationMixin) {
 
   role (item: AmalgamatingBusinessIF): string {
     switch (item.role) {
-      case AmlRoles.AMALGAMATING: return 'Amalgamating Business'
-      case AmlRoles.HOLDING: return 'Holding Business'
-      case AmlRoles.PRIMARY: return 'Primary Business'
+      case AmlRoles.AMALGAMATING: return 'Amalgamating Company'
+      case AmlRoles.HOLDING: return 'Holding Company'
+      case AmlRoles.PRIMARY: return 'Primary Company'
       default: return '(Unknown)' // should never happen
     }
   }

@@ -3,7 +3,7 @@
     <template #default>
       <thead>
         <tr>
-          <th>Business Name</th>
+          <th>Company Name</th>
           <th>Mailing Address</th>
           <th>Role</th>
         </tr>
@@ -13,7 +13,7 @@
         <tr v-if="!getAmalgamatingBusinesses.length">
           <td colspan="3">
             <p class="text-center mb-0">
-              No businesses added
+              No companies added
             </p>
           </td>
         </tr>
@@ -130,9 +130,9 @@ export default class BusinessTableSummary extends Vue {
 
   role (item: AmalgamatingBusinessIF): string {
     switch (item.role) {
-      case AmlRoles.AMALGAMATING: return 'Amalgamating Business'
-      case AmlRoles.HOLDING: return 'Holding Business'
-      case AmlRoles.PRIMARY: return 'Primary Business'
+      case AmlRoles.AMALGAMATING: return 'Amalgamating Company'
+      case AmlRoles.HOLDING: return 'Holding Company'
+      case AmlRoles.PRIMARY: return 'Primary Company'
       default: return '(Unknown)' // should never happen
     }
   }
