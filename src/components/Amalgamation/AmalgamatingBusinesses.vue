@@ -118,7 +118,7 @@
             cols="12"
             sm="3"
           >
-            <label>Add a Business Registered in BC</label>
+            <label>Add a Company Registered in BC</label>
           </v-col>
 
           <v-col
@@ -126,7 +126,7 @@
             sm="8"
             class="ml-8"
           >
-            <span>Enter the name or the incorporation number of the registered BC business
+            <span>Enter the name or the incorporation number of the registered BC company
               to add to this application.</span>
 
             <BusinessLookup
@@ -136,7 +136,7 @@
               :businessLookup="{ ...EmptyBusinessLookup }"
               :BusinessLookupServices="RegistriesSearchServices"
               legalTypes="A,BC,BEN,C,CBEN,CC,CCC,CUL,ULC"
-              label="Business Name or Incorporation Number"
+              label="Company Name or Incorporation Number"
               @setBusiness="saveAmalgamatingBusiness($event)"
             />
 
@@ -493,7 +493,7 @@ export default class AmalgamatingBusinesses extends Mixins(AmalgamationMixin, Co
 
       // Check for duplicate.
       if (this.checkForDuplicateInTable(tingBusiness)) {
-        this.snackbarText = 'Business is already in table.'
+        this.snackbarText = 'Company is already in table.'
         this.snackbar = true
         return
       }
@@ -611,7 +611,7 @@ export default class AmalgamatingBusinesses extends Mixins(AmalgamationMixin, Co
   private addTingBusinessToTable (tingBusiness: AmalgamatingBusinessIF): void {
     // Check for duplicate.
     if (this.checkForDuplicateInTable(tingBusiness)) {
-      this.snackbarText = 'Business is already in table.'
+      this.snackbarText = 'Company is already in table.'
       this.snackbar = true
 
       // Hide spinner.
@@ -652,7 +652,7 @@ export default class AmalgamatingBusinesses extends Mixins(AmalgamationMixin, Co
 
     // Check for duplicate.
     if (this.checkForDuplicateInTable(tingBusiness)) {
-      this.snackbarText = 'Business is already in table.'
+      this.snackbarText = 'Company is already in table.'
       this.snackbar = true
 
       // Hide spinner.
@@ -708,10 +708,11 @@ export default class AmalgamatingBusinesses extends Mixins(AmalgamationMixin, Co
   }
 
   private showNotAffiliatedDialog (): void {
-    this.errorDialogTitle = 'Business Not Affiliated'
-    this.errorDialogText = 'This business is not affiliated with the currently selected ' +
-      'BC Registries account. Please affiliate this business with your account on the ' +
-      'My Business Registry page before setting it as the primary business.'
+    const role = this.isAmalgamationFilingVertical ? 'parent' : 'primary'
+    this.errorDialogTitle = 'Company Not Affiliated'
+    this.errorDialogText = 'This company is not affiliated with the currently selected ' +
+      'BC Registries account. Please affiliate this company with your account on the ' +
+      `My Business Registry page before setting it as the ${role} company.`
     this.errorDialog = true
   }
 

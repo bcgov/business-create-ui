@@ -174,6 +174,7 @@ export default class BusinessContactInfo extends Mixins(CommonMixin) {
   @Prop({ default: false }) readonly isEditing!: boolean
   @Prop({ default: false }) readonly showErrors!: boolean
 
+  @Getter(useStore) isAmalgamationFiling!: boolean
   @Getter(useStore) isContinuationInFiling!: boolean
   @Getter(useStore) isIncorporationFiling!: boolean
 
@@ -191,6 +192,7 @@ export default class BusinessContactInfo extends Mixins(CommonMixin) {
   get contactInformationLabel (): string {
     if (this.isContinuationInFiling) return 'Registered Office Contact Information'
     if (this.isIncorporationFiling) return 'Registered Office Contact Information'
+    if (this.isAmalgamationFiling) return 'Company Contact Information'
     return 'Business Contact Information'
   }
 

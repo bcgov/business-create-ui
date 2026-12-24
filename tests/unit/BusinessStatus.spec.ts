@@ -7,7 +7,7 @@ describe('Business Status', () => {
     {
       label: 'OK',
       status: AmlStatuses.OK,
-      tooltip: 'The currently selected BC Registries account has access to this business.'
+      tooltip: 'The currently selected BC Registries account has access to this company.'
     },
     {
       label: 'Error CCC Mismatch',
@@ -22,7 +22,7 @@ describe('Business Status', () => {
     {
       label: 'Error Frozen',
       status: AmlStatuses.ERROR_FROZEN,
-      tooltip: 'This business is frozen. Frozen businesses cannot be part of an amalgamation.'
+      tooltip: 'This company is frozen. Frozen companies cannot be part of an amalgamation.'
     },
     {
       label: 'Error Foreign',
@@ -57,12 +57,12 @@ describe('Business Status', () => {
     {
       label: 'Error Historical',
       status: AmlStatuses.ERROR_HISTORICAL,
-      tooltip: 'This business is historical. It cannot be part of an amalgamation.'
+      tooltip: 'This company is historical. It cannot be part of an amalgamation.'
     },
     {
       label: 'Error Limited Restoration',
       status: AmlStatuses.ERROR_LIMITED_RESTORATION,
-      tooltip: 'This business is under limited restoration. It cannot be part of an amalgamation'
+      tooltip: 'This company is under limited restoration. It cannot be part of an amalgamation'
     },
     {
       label: 'Error Need BC Company',
@@ -72,12 +72,12 @@ describe('Business Status', () => {
     {
       label: 'Error Not Affiliated',
       status: AmlStatuses.ERROR_NOT_AFFILIATED,
-      tooltip: 'This business is not affiliated with the currently selected BC Registries account.'
+      tooltip: 'This company is not affiliated with the currently selected BC Registries account.'
     },
     {
       label: 'Error Not In Good Standing',
       status: AmlStatuses.ERROR_NOT_IN_GOOD_STANDING,
-      tooltip: 'This business is not in good standing. This filing cannot be submitted until all'
+      tooltip: 'This company is not in good standing. This filing cannot be submitted until all'
     },
     {
       label: 'Error Pending Filing',

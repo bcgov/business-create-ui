@@ -248,15 +248,16 @@ export default class ResultingBusinessName extends Mixins(AmalgamationMixin, Nam
 
     // a BC Limited Company or BC Benefit Company may use a NR of either type
     // (the resulting business type can then be changed via the selector)
+    // NB - check the legal type here since the shared mixin's error text says "business type"
     const isSwitchable = this.switchableLegalTypes.includes(this.getEntityType)
-    if (isSwitchable && !this.switchableLegalTypes.includes(nameRequest.legalType)) {
-      throw new Error('The Name Request is not intended for this business type.')
+    const validLegalTypes = isSwitchable ? this.switchableLegalTypes : [this.getEntityType]
+    if (!validLegalTypes.includes(nameRequest.legalType)) {
+      throw new Error('The Name Request is not intended for this company type.')
     }
 
     // try to validate the name request
     // (may throw an error that can be displayed to the user)
-    return this.validateNameRequest(nameRequest, NrRequestActionCodes.AMALGAMATE, null,
-      isSwitchable ? nameRequest.legalType : this.getEntityType)
+    return this.validateNameRequest(nameRequest, NrRequestActionCodes.AMALGAMATE)
   }
 
   /** Displays fetch/validation error from CorrectName shared component. */
