@@ -131,7 +131,7 @@ export default class BusinessTableSummary extends Vue {
   role (item: AmalgamatingBusinessIF): string {
     switch (item.role) {
       case AmlRoles.AMALGAMATING: return 'Amalgamating Company'
-      case AmlRoles.HOLDING: return 'Holding Company'
+      case AmlRoles.HOLDING: return 'Parent Company'
       case AmlRoles.PRIMARY: return 'Primary Company'
       default: return '(Unknown)' // should never happen
     }

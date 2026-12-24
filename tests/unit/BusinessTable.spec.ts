@@ -252,7 +252,7 @@ describe('Business Table - display', () => {
           expect(td.at(4).text()).toBe('Amalgamating Company')
         }
         if (business.role === AmlRoles.HOLDING) {
-          expect(td.at(4).text()).toBe('Holding Company')
+          expect(td.at(4).text()).toBe('Parent Company')
         }
         if (business.role === AmlRoles.PRIMARY) {
           expect(td.at(4).text()).toBe('Primary Company')

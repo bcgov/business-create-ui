@@ -3,10 +3,13 @@ import Vuetify from 'vuetify'
 import { mount, Wrapper } from '@vue/test-utils'
 import { getLastEvent } from '../get-last-event'
 import { createPinia, setActivePinia } from 'pinia'
+import { useStore } from '@/store/store'
+import { FilingTypes } from '@bcrs-shared-components/enums'
 import BusinessContactInfo from '@/components/common/BusinessContactInfo.vue'
 
 setActivePinia(createPinia())
 const vuetify = new Vuetify({})
+const store = useStore()
 
 // Events
 const formValidEvent = 'valid'
@@ -158,4 +161,28 @@ describe('Business Contact Info component', () => {
     expect(wrapper.find(formSelector).exists()).toBeFalsy()
     wrapper.destroy()
   })
+
+  const labelTests = [
+    { filingType: FilingTypes.AMALGAMATION_APPLICATION, label: 'Company Contact Information' },
+    { filingType: FilingTypes.CONTINUATION_IN, label: 'Registered Office Contact Information' },
+    { filingType: FilingTypes.INCORPORATION_APPLICATION, label: 'Registered Office Contact Information' },
+    { filingType: FilingTypes.REGISTRATION, label: 'Business Contact Information' },
+    { filingType: FilingTypes.RESTORATION, label: 'Business Contact Information' }
+  ]
+
+  for (const test of labelTests) {
+    it(`displays the read-only label for ${test.filingType}`, () => {
+      const previous = store.stateModel.tombstone.filingType
+      store.stateModel.tombstone.filingType = test.filingType
+
+      const wrapper = createComponent(email, email, phoneNumber, extension, false)
+      const label = wrapper.find('label').text()
+
+      // restore state before verifying, so that a failure doesn't affect other tests
+      wrapper.destroy()
+      store.stateModel.tombstone.filingType = previous
+
+      expect(label).toBe(test.label)
+    })
+  }
 })

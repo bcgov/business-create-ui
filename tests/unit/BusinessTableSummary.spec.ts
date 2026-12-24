@@ -188,7 +188,7 @@ describe('Business Table Summary', () => {
           expect(td.at(2).text()).toBe('Amalgamating Company')
         }
         if (business.role === AmlRoles.HOLDING) {
-          expect(td.at(2).text()).toBe('Holding Company')
+          expect(td.at(2).text()).toBe('Parent Company')
         }
         if (business.role === AmlRoles.PRIMARY) {
           expect(td.at(2).text()).toBe('Primary Company')
@@ -251,7 +251,7 @@ describe('Business Table Summary', () => {
 
     const rows = wrapper.findAll('#business-table-summary tbody tr')
     expect(rows.at(0).find('.business-name').text()).toContain('Holding Business')
-    expect(rows.at(0).find('.business-role strong').text()).toBe('Holding Company')
+    expect(rows.at(0).find('.business-role strong').text()).toBe('Parent Company')
     expect(rows.at(1).find('.business-role strong').exists()).toBe(false)
     wrapper.destroy()
   })

@@ -246,7 +246,7 @@ describe('Resulting Business Name component - fetchAndValidateNr', () => {
       if (test.valid) {
         await expect(promise).resolves.toEqual(nameRequest)
       } else {
-        await expect(promise).rejects.toThrow('The Name Request is not intended for this business type.')
+        await expect(promise).rejects.toThrow('The Name Request is not intended for this company type.')
       }
     })
   }

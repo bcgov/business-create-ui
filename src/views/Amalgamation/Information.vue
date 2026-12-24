@@ -41,8 +41,8 @@
           v-if="isAmalgamationFilingVertical"
           class="mt-3"
         >
-          Add the holding company and the amalgamating companies below. The amalgamated company will
-          adopt as its notice of articles, the notice of articles of the amalgamating holding company.
+          Add the parent company and the amalgamating companies below. The amalgamated company will
+          adopt as its notice of articles, the notice of articles of the amalgamating parent company.
         </p>
         <p class="mt-3">
           <strong>Important:</strong> The amalgamating companies must be visible on your
@@ -81,7 +81,7 @@
         This is a {{ isAmalgamationFilingVertical ? 'vertical' : 'horizontal' }} short form amalgamation
         under section {{ isAmalgamationFilingVertical ? '273' : '274' }} of Business Corporations Act.
         The amalgamated company will adopt as its notice of articles, the notice of articles of the
-        {{ isAmalgamationFilingVertical ? 'holding' : 'primary' }} company.
+        {{ isAmalgamationFilingVertical ? 'parent' : 'primary' }} company.
       </p>
 
       <ResultingBusinessName class="mt-5" />

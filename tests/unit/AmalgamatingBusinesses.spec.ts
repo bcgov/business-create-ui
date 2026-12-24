@@ -231,7 +231,11 @@ describe('Amalgamating Businesses - add amalgamating business', () => {
     expect(addAmalgamatingButton.classes()).toContain('v-btn--disabled')
 
     // verify panel is now rendered
-    expect(wrapper.find('#add-amalgamating-business-panel').exists()).toBe(true)
+    const panel = wrapper.find('#add-amalgamating-business-panel')
+    expect(panel.exists()).toBe(true)
+    expect(panel.find('label').text()).toBe('Add a Company Registered in BC')
+    expect(panel.text()).toContain('incorporation number of the registered BC company')
+    expect(panel.text()).toContain('Company Name or Incorporation Number')
 
     // verify Cancel button and click it
     const cancelButton = wrapper.find('#app-cancel-btn')
@@ -368,10 +372,34 @@ describe('Amalgamating Businesses - add amalgamating business', () => {
 
     // verify the not affiliated error dialog is displayed
     expect(wrapper.vm.errorDialog).toBe(true)
-    expect(wrapper.vm.errorDialogTitle).toBe('Business Not Affiliated')
+    expect(wrapper.vm.errorDialogTitle).toBe('Company Not Affiliated')
 
     vi.resetAllMocks()
   })
+
+  const notAffiliatedTests = [
+    { type: AmalgamationTypes.REGULAR, role: 'primary' },
+    { type: AmalgamationTypes.HORIZONTAL, role: 'primary' },
+    { type: AmalgamationTypes.VERTICAL, role: 'parent' }
+  ]
+
+  for (const test of notAffiliatedTests) {
+    it(`names the ${test.role} company in the not affiliated dialog - ${test.type}`, () => {
+      const { filingType } = store.stateModel.tombstone
+      const { type } = store.stateModel.amalgamation
+      store.stateModel.tombstone.filingType = FilingTypes.AMALGAMATION_APPLICATION
+      store.stateModel.amalgamation.type = test.type
+
+      wrapper.vm.showNotAffiliatedDialog()
+
+      // restore state before verifying, so that a failure doesn't affect other tests
+      store.stateModel.tombstone.filingType = filingType
+      store.stateModel.amalgamation.type = type
+
+      expect(wrapper.vm.errorDialogText).toContain('This company is not affiliated')
+      expect(wrapper.vm.errorDialogText).toContain(`before setting it as the ${test.role} company.`)
+    })
+  }
 
   it('doesn\'t save an amalgamating business - BC - business not found', async () => {
     // open panel
@@ -553,7 +581,7 @@ describe('Amalgamating Businesses - add amalgamating business', () => {
 
     // verify snackbar is displayed
     expect(wrapper.vm.snackbar).toBe(true)
-    expect(wrapper.vm.snackbarText).toBe('Business is already in table.')
+    expect(wrapper.vm.snackbarText).toBe('Company is already in table.')
 
     // verify data
     expect(store.getAmalgamatingBusinesses.length).toBe(1)
@@ -681,7 +709,7 @@ describe('Amalgamating Businesses - add amalgamating business', () => {
 
     // verify snackbar is displayed
     expect(wrapper.vm.snackbar).toBe(true)
-    expect(wrapper.vm.snackbarText).toBe('Business is already in table.')
+    expect(wrapper.vm.snackbarText).toBe('Company is already in table.')
 
     // verify data
     expect(store.getAmalgamatingBusinesses.length).toBe(1)
@@ -1071,7 +1099,7 @@ describe('Amalgamating Businesses - add amalgamating foreign business', () => {
 
     // verify snackbar is displayed
     expect(wrapper.vm.snackbar).toBe(true)
-    expect(wrapper.vm.snackbarText).toBe('Business is already in table.')
+    expect(wrapper.vm.snackbarText).toBe('Company is already in table.')
 
     // verify data
     expect(store.getAmalgamatingBusinesses.length).toBe(1)

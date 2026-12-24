@@ -39,7 +39,7 @@ export default class BusinessStatus extends Vue {
     /* eslint-disable indent */
     switch (this.status) {
       case AmlStatuses.OK:
-        return 'The currently selected BC Registries account has access to this business.'
+        return 'The currently selected BC Registries account has access to this company.'
 
       case AmlStatuses.ERROR_CCC_MISMATCH:
         return 'A BC community contribution company must amalgamate to form a new BC community ' +
@@ -49,7 +49,7 @@ export default class BusinessStatus extends Vue {
         return 'This company has a draft task. It cannot be part of an amalgamation.'
 
       case AmlStatuses.ERROR_FROZEN:
-        return 'This business is frozen. Frozen businesses cannot be part of an amalgamation.'
+        return 'This company is frozen. Frozen companies cannot be part of an amalgamation.'
 
       case AmlStatuses.ERROR_FOREIGN:
         return 'A foreign corporation cannot be amalgamated except by Registries staff.'
@@ -74,22 +74,22 @@ export default class BusinessStatus extends Vue {
           'until all future effective filings have come into effect.'
 
       case AmlStatuses.ERROR_HISTORICAL:
-        return 'This business is historical. It cannot be part of an amalgamation.'
+        return 'This company is historical. It cannot be part of an amalgamation.'
 
       case AmlStatuses.ERROR_LIMITED_RESTORATION:
-        return 'This business is under limited restoration. It cannot be part of an amalgamation ' +
+        return 'This company is under limited restoration. It cannot be part of an amalgamation ' +
           'unless it is fully restored.'
 
       case AmlStatuses.ERROR_NEED_BC_COMPANY:
         return 'You must add at least one BC company.'
 
       case AmlStatuses.ERROR_NOT_AFFILIATED:
-        return 'This business is not affiliated with the currently selected BC Registries account. ' +
-         'Affiliate this business with the account on My Business Registry page.'
+        return 'This company is not affiliated with the currently selected BC Registries account. ' +
+         'Affiliate this company with the account on My Business Registry page.'
 
       case AmlStatuses.ERROR_NOT_IN_GOOD_STANDING:
-        return 'This business is not in good standing. This filing cannot be submitted until all ' +
-          'businesses are in good standing.'
+        return 'This company is not in good standing. This filing cannot be submitted until all ' +
+          'companies are in good standing.'
 
       case AmlStatuses.ERROR_PENDING_FILING:
         return 'This company has a pending filing. It cannot be part of an amalgamation.'

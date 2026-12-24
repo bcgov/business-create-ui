@@ -114,7 +114,7 @@
                         v-if="isAmalgamationFilingVertical"
                         class="ml-1"
                       >
-                        Mark as Holding Company
+                        Mark as Parent Company
                       </span>
                     </v-list-item-title>
                   </v-list-item>
@@ -250,7 +250,7 @@ export default class BusinessTable extends Mixins(AmalgamationMixin) {
   role (item: AmalgamatingBusinessIF): string {
     switch (item.role) {
       case AmlRoles.AMALGAMATING: return 'Amalgamating Company'
-      case AmlRoles.HOLDING: return 'Holding Company'
+      case AmlRoles.HOLDING: return 'Parent Company'
       case AmlRoles.PRIMARY: return 'Primary Company'
       default: return '(Unknown)' // should never happen
     }
