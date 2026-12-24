@@ -23,7 +23,7 @@
         <SummaryDefineCompany />
       </v-card>
 
-      <!-- Amalgamating Businesses Information -->
+      <!-- Amalgamating Companies Information -->
       <v-card
         id="amalgamating-businesses-information-vcard"
         flat
@@ -31,7 +31,7 @@
       >
         <CardHeader
           icon="mdi-domain"
-          label="Amalgamating Businesses Information"
+          label="Amalgamating Companies Information"
         />
         <div
           class="pa-4"
@@ -70,7 +70,7 @@
                 sm="3"
                 class="pl-2 pr-4"
               >
-                <label class="font-weight-bold">Confirm Businesses</label>
+                <label class="font-weight-bold">Confirm Companies</label>
               </v-col>
               <v-col
                 cols="12"
@@ -78,8 +78,8 @@
                 class="pr-8"
               >
                 <p class="ma-0 confirm-businesses-stmt">
-                  I confirm the businesses listed above are correct, and I understand that all of the
-                  amalgamating businesses will become historical, with historical businesses permanently
+                  I confirm the companies listed above are correct, and I understand that all of the
+                  amalgamating companies will become historical, with historical companies permanently
                   ceasing to be incorporated companies under the <em>Business Corporations Act</em>.
                 </p>
               </v-col>
@@ -142,10 +142,10 @@
       <header>
         <h2>Amalgamation Date and Time</h2>
         <p class="mt-4">
-          Select the Date and Time of amalgamation for your business. You may select a date up
+          Select the Date and Time of amalgamation for your company. You may select a date up
           to 10 days in the future (note: there is an <strong>additional fee of $100</strong> to
-          enter an amalgamation date in the future). Unless a business has special requirements,
-          most businesses select an immediate Date and Time of Amalgamation.
+          enter an amalgamation date in the future). Unless a company has special requirements,
+          most companies select an immediate Date and Time of Amalgamation.
         </p>
       </header>
 
@@ -536,7 +536,7 @@ export default class AmalgamationReviewConfirm extends Vue {
       `history of filings for this ${this.getEntityDescription}.`
   }
 
-  /** Whether the Amalgamating Businesses section is valid (businesses valid AND confirmed). */
+  /** Whether the Amalgamating Companies section is valid (companies valid AND confirmed). */
   get isAmalgamatingBusinessesSectionValid (): boolean {
     return (this.getAmalgamatingBusinessesValid && this.getAmalgamatingBusinessesConfirmed)
   }

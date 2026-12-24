@@ -17,7 +17,7 @@ describe('Business Status', () => {
     {
       label: 'Error Draft Task',
       status: AmlStatuses.ERROR_DRAFT_TASK,
-      tooltip: 'This business has a draft task. It cannot be part of an amalgamation.'
+      tooltip: 'This company has a draft task. It cannot be part of an amalgamation.'
     },
     {
       label: 'Error Frozen',
@@ -52,7 +52,7 @@ describe('Business Status', () => {
     {
       label: 'Error Future Effective Filing',
       status: AmlStatuses.ERROR_FUTURE_EFFECTIVE_FILING,
-      tooltip: 'This business has a future effective filing. It cannot be part of an amalgamation'
+      tooltip: 'This company has a future effective filing. It cannot be part of an amalgamation'
     },
     {
       label: 'Error Historical',
@@ -82,7 +82,7 @@ describe('Business Status', () => {
     {
       label: 'Error Pending Filing',
       status: AmlStatuses.ERROR_PENDING_FILING,
-      tooltip: 'This business has a pending filing. It cannot be part of an amalgamation.'
+      tooltip: 'This company has a pending filing. It cannot be part of an amalgamation.'
     },
     {
       label: 'Error XPRO ULC CCC',

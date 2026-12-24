@@ -17,7 +17,7 @@ export const AmalgamationShortSteps = [
     id: 'step-2-btn',
     step: 2,
     icon: 'mdi-domain',
-    text: 'Amalgamated\nBusiness Information',
+    text: 'Amalgamated\nCompany Information',
     to: RouteNames.AMALG_SHORT_BUSINESS_INFO,
     component: Views.AMALGAMATION_BUSINESS_INFO
   },

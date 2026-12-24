@@ -344,17 +344,17 @@ describe('DecodeApiError - amalgamation application', () => {
       'Amalgamation type: Invalid amalgamation type.'],
     ['/filing/amalgamationApplication/amalgamatingBusinesses',
       'Regular amalgamation must have 2 or more amalgamating businesses.',
-      'Amalgamating businesses: Regular amalgamation must have 2 or more amalgamating businesses.'],
+      'Amalgamating companies: Regular amalgamation must have 2 or more amalgamating businesses.'],
     ['/filing/amalgamationApplication/amalgamatingBusinesses',
       'Duplicate amalgamating business entry found in list: BC1234567.',
-      'Amalgamating businesses: Duplicate amalgamating business entry found in list: BC1234567.'],
+      'Amalgamating companies: Duplicate amalgamating business entry found in list: BC1234567.'],
     ['/filing/amalgamationApplication/nameRequest/legalName', 'Legal name does not match the holding business.',
-      'Resulting business name: Legal name does not match the holding business.'],
+      'Resulting company name: Legal name does not match the holding business.'],
     ['/filing/amalgamationApplication/nameRequest/nrNumber', 'Short-form amalgamations cannot have a Name Request.',
-      'Resulting business name: Short-form amalgamations cannot have a Name Request.'],
+      'Resulting company name: Short-form amalgamations cannot have a Name Request.'],
     ['/filing/amalgamationApplication/nameRequest/legalType',
       'Legal type should be same as the legal type in primary or holding business.',
-      'Resulting business name: Legal type should be same as the legal type in primary or holding business.'],
+      'Resulting company name: Legal type should be same as the legal type in primary or holding business.'],
     ['/filing/amalgamationApplication/offices', "Offices do not match the holding business's current offices.",
       "Offices: Offices do not match the holding business's current offices."],
     ['/filing/amalgamationApplication/offices/registeredOffice/mailingAddress/postalCode', 'Postal code is required.',
@@ -400,19 +400,19 @@ describe('DecodeApiError - amalgamation application', () => {
 
   it.each([
     ['/filing/amalgamationApplication/amalgamatingBusinesses/0', 'BC1234567 is not in good standing.',
-      'Amalgamating business (BC1234567): BC1234567 is not in good standing.'],
+      'Amalgamating company (BC1234567): BC1234567 is not in good standing.'],
     ['/filing/amalgamationApplication/amalgamatingBusinesses/1',
       'BC7654321 has a draft, pending or future effective filing.',
-      'Holding business (BC7654321): BC7654321 has a draft, pending or future effective filing.'],
+      'Holding company (BC7654321): BC7654321 has a draft, pending or future effective filing.'],
     ['/filing/amalgamationApplication/amalgamatingBusinesses/2',
       'A Foreign Co Ltd foreign corporation cannot be marked as Primary or Holding.',
-      'Amalgamating business (Foreign Co Ltd): ' +
+      'Amalgamating company (Foreign Co Ltd): ' +
       'A Foreign Co Ltd foreign corporation cannot be marked as Primary or Holding.'],
     ['/filing/amalgamationApplication/amalgamatingBusinesses/2/foreignJurisdiction/region',
       'Region should not be BC.',
-      'Amalgamating business (Foreign Co Ltd) foreign jurisdiction: Region should not be BC.'],
+      'Amalgamating company (Foreign Co Ltd) foreign jurisdiction: Region should not be BC.'],
     ['/filing/amalgamationApplication/amalgamatingBusinesses/2/foreignJurisdiction/country', 'Invalid country.',
-      'Amalgamating business (Foreign Co Ltd) foreign jurisdiction: Invalid country.']
+      'Amalgamating company (Foreign Co Ltd) foreign jurisdiction: Invalid country.']
   ])('names the amalgamating business for %s', (path, message, expected) => {
     expect(DecodeApiError({ error: message, path }, amlFiling)).toBe(expected)
   })
@@ -436,11 +436,11 @@ describe('DecodeApiError - amalgamation application', () => {
   it('falls back to the business number when the filing is not available', () => {
     expect(DecodeApiError({ error: 'BC1234567 is frozen.',
       path: '/filing/amalgamationApplication/amalgamatingBusinesses/1' }))
-      .toBe('Amalgamating business 2: BC1234567 is frozen.')
+      .toBe('Amalgamating company 2: BC1234567 is frozen.')
     const noName = { amalgamationApplication: { amalgamatingBusinesses: [{ role: 'primary' }] } }
     expect(DecodeApiError({ error: 'Not found.',
       path: '/filing/amalgamationApplication/amalgamatingBusinesses/0' }, noName))
-      .toBe('Primary business 1: Not found.')
+      .toBe('Primary company 1: Not found.')
   })
 })
 

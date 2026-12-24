@@ -11,7 +11,7 @@
         sm="3"
         class="pr-4"
       >
-        <label class="title-label">Confirm Businesses</label>
+        <label class="title-label">Confirm Companies</label>
         <p
           v-if="isInvalid"
           class="mt-1 error-text"
@@ -34,9 +34,9 @@
         >
           <template #label>
             <div class="confirm-stmt">
-              I confirm the <strong>businesses listed above are correct</strong>, and I understand
-              that all of the amalgamating businesses will become historical,
-              <strong>with historical businesses permanently ceasing to be incorporated companies
+              I confirm the <strong>companies listed above are correct</strong>, and I understand
+              that all of the amalgamating companies will become historical,
+              <strong>with historical companies permanently ceasing to be incorporated companies
                 under the <em>Business Corporations Act</em></strong>.
             </div>
           </template>

@@ -46,7 +46,7 @@ export default class BusinessStatus extends Vue {
           'contribution company.'
 
       case AmlStatuses.ERROR_DRAFT_TASK:
-        return 'This business has a draft task. It cannot be part of an amalgamation.'
+        return 'This company has a draft task. It cannot be part of an amalgamation.'
 
       case AmlStatuses.ERROR_FROZEN:
         return 'This business is frozen. Frozen businesses cannot be part of an amalgamation.'
@@ -70,7 +70,7 @@ export default class BusinessStatus extends Vue {
         return 'A BC unlimited liability company cannot amalgamate with a foreign company.'
 
       case AmlStatuses.ERROR_FUTURE_EFFECTIVE_FILING:
-        return 'This business has a future effective filing. It cannot be part of an amalgamation ' +
+        return 'This company has a future effective filing. It cannot be part of an amalgamation ' +
           'until all future effective filings have come into effect.'
 
       case AmlStatuses.ERROR_HISTORICAL:
@@ -92,7 +92,7 @@ export default class BusinessStatus extends Vue {
           'businesses are in good standing.'
 
       case AmlStatuses.ERROR_PENDING_FILING:
-        return 'This business has a pending filing. It cannot be part of an amalgamation.'
+        return 'This company has a pending filing. It cannot be part of an amalgamation.'
 
       case AmlStatuses.ERROR_XPRO_ULC_CCC:
         return 'An extraprovincial company cannot amalgamate to form a new BC unlimited liability ' +

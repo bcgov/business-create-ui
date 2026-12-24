@@ -25,8 +25,8 @@ describe('ConfirmBusinesses', () => {
 
   it('renders the label and statement', () => {
     wrapper = build(false, false)
-    expect(wrapper.find('.title-label').text()).toBe('Confirm Businesses')
-    expect(wrapper.text()).toContain('businesses listed above are correct')
+    expect(wrapper.find('.title-label').text()).toBe('Confirm Companies')
+    expect(wrapper.text()).toContain('companies listed above are correct')
     expect(wrapper.find('em').text()).toBe('Business Corporations Act')
   })
 

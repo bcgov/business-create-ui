@@ -81,7 +81,7 @@ for (const test of amalgamationBusinessInfo) {
 
       // verify amalgamating businesses information vcard
       vcard = section.find('#amalgamating-businesses-information-vcard')
-      expect(vcard.findComponent(CardHeader).attributes('label')).toBe('Amalgamating Businesses Information')
+      expect(vcard.findComponent(CardHeader).attributes('label')).toBe('Amalgamating Companies Information')
       expect(vcard.findComponent(BusinessTableSummary).exists()).toBe(true)
 
       // verify people and roles vcard
@@ -99,7 +99,7 @@ for (const test of amalgamationBusinessInfo) {
     it('displays Amalgamation Date and Time section', () => {
       const section = wrapper.findAll('section').at(1)
       expect(section.find('header h2').text()).toBe('Amalgamation Date and Time')
-      expect(section.find('p').text()).toContain('Select the Date and Time of amalgamation for your business.')
+      expect(section.find('p').text()).toContain('Select the Date and Time of amalgamation for your company.')
       expect(section.findComponent(EffectiveDateTime).exists()).toBe(true)
     })
 
@@ -191,7 +191,7 @@ for (const test of amalgamationBusinessInfo) {
 
       // verify amalgamating businesses information vcard
       vcard = section.find('#amalgamating-businesses-information-vcard')
-      expect(vcard.findComponent(CardHeader).attributes('label')).toBe('Amalgamating Businesses Information')
+      expect(vcard.findComponent(CardHeader).attributes('label')).toBe('Amalgamating Companies Information')
       expect(vcard.findComponent(BusinessTableSummary).exists()).toBe(true)
 
       // verify people and roles vcard
@@ -209,7 +209,7 @@ for (const test of amalgamationBusinessInfo) {
     it('displays Amalgamation Date and Time section', () => {
       const section = wrapper.findAll('section').at(1)
       expect(section.find('header h2').text()).toBe('Amalgamation Date and Time')
-      expect(section.find('p').text()).toContain('Select the Date and Time of amalgamation for your business.')
+      expect(section.find('p').text()).toContain('Select the Date and Time of amalgamation for your company.')
       expect(section.findComponent(EffectiveDateTime).exists()).toBe(true)
     })
 

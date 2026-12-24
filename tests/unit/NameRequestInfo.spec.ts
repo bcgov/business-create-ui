@@ -236,7 +236,7 @@ describe('Numbered Amalgamation Info component', () => {
 
   it('renders numbered company info', () => {
     expect(wrapper.vm.$el.querySelector('#amalgamation-numbered-info').textContent)
-      .toContain('Resulting Business Name')
+      .toContain('Resulting Company Name')
 
     expect(wrapper.vm.$el.querySelector('.numbered-company-list-items')).toBeDefined()
   })
@@ -388,9 +388,9 @@ describe('Adopted Amalgamation Info component', () => {
   it('renders the adopted name and the resulting business type by default', () => {
     wrapper = mount(NameRequestInfo, { vuetify })
     const section = wrapper.vm.$el.querySelector('#amalgamation-adopted-info')
-    expect(section.textContent).toContain('Resulting Business Name')
+    expect(section.textContent).toContain('Resulting Company Name')
     expect(section.textContent).toContain('ADOPTED COMPANY NAME')
-    expect(section.textContent).toContain('Resulting Business Type')
+    expect(section.textContent).toContain('Resulting Company Type')
     expect(wrapper.vm.$el.querySelector('.entity-type-description li').textContent).toContain('BC Benefit Company')
   })
 
@@ -398,7 +398,7 @@ describe('Adopted Amalgamation Info component', () => {
     wrapper = mount(NameRequestInfo, { vuetify, propsData: { displayResultingBusinessType: false } })
     const section = wrapper.vm.$el.querySelector('#amalgamation-adopted-info')
     expect(section.textContent).toContain('ADOPTED COMPANY NAME')
-    expect(section.textContent).not.toContain('Resulting Business Type')
+    expect(section.textContent).not.toContain('Resulting Company Type')
     expect(wrapper.vm.$el.querySelector('.entity-type-description')).toBeNull()
   })
 })

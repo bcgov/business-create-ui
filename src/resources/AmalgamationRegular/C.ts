@@ -14,7 +14,7 @@ export const AmalgamationRegResourceC: AmalgamationResourceIF = {
   }],
   peopleAndRoles: {
     header: '1. Add People to your Application',
-    blurb: 'Add the people who will have a role in the amalgamated business.',
+    blurb: 'Add the people who will have a role in the amalgamated company.',
     helpSection: null,
     rules: [
       {

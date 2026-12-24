@@ -21,7 +21,7 @@
             class="pr-4"
           >
             <label :class="{ 'error-text': invalidSection }">
-              <strong>Resulting Business Name</strong>
+              <strong>Resulting Company Name</strong>
             </label>
           </v-col>
 
@@ -31,7 +31,7 @@
             class="pt-4 pt-sm-0"
           >
             <CorrectName
-              actionTxt="choose the resulting business name"
+              actionTxt="choose the resulting company name"
               :amalgamatingBusinesses="amalgamatingBusinesses"
               :businessId="getBusinessId"
               :companyName="companyName"
@@ -69,7 +69,7 @@
               sm="3"
               class="pr-4"
             >
-              <label>Resulting Business Type</label>
+              <label>Resulting Company Type</label>
             </v-col>
 
             <v-col

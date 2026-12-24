@@ -19,33 +19,33 @@
       </div>
     </v-fade-transition>
 
-    <!-- Amalgamating Businesses -->
+    <!-- Amalgamating Companies -->
     <section class="mt-10">
       <header id="amalgamating-businesses">
-        <h2>Amalgamating Businesses</h2>
+        <h2>Amalgamating Companies</h2>
         <p
           v-if="isAmalgamationFilingRegular"
           class="mt-3"
         >
-          Add the amalgamating businesses to the list.
+          Add the amalgamating companies to the list.
         </p>
         <p
           v-if="isAmalgamationFilingHorizontal"
           class="mt-3"
         >
-          Add the primary business and the amalgamating businesses below. The amalgamated business will
-          adopt as its notice of articles, the notice of articles of the primary business whose shares
+          Add the primary company and the amalgamating companies below. The amalgamated company will
+          adopt as its notice of articles, the notice of articles of the primary company whose shares
           are not to be cancelled.
         </p>
         <p
           v-if="isAmalgamationFilingVertical"
           class="mt-3"
         >
-          Add the holding business and the amalgamating businesses below. The amalgamated business will
-          adopt as its notice of articles, the notice of articles of the amalgamating holding business.
+          Add the holding company and the amalgamating companies below. The amalgamated company will
+          adopt as its notice of articles, the notice of articles of the amalgamating holding company.
         </p>
         <p class="mt-3">
-          <strong>Important:</strong> The amalgamating businesses must be visible on your
+          <strong>Important:</strong> The amalgamating companies must be visible on your
           My Business Registry list before the amalgamation filing can be completed.
         </p>
       </header>
@@ -58,16 +58,16 @@
       <ConfirmBusinesses class="mt-3" />
     </section>
 
-    <!-- Resulting Business Name and Type -->
+    <!-- Resulting Company Name and Type -->
     <section class="mt-10">
       <header id="resulting-business-name">
-        <h2>Resulting Business Name and Type</h2>
+        <h2>Resulting Company Name and Type</h2>
       </header>
 
       <ExpandableHelp
         v-if="isAmalgamationFilingRegular"
         class="mt-4"
-        helpLabel="Help with Business Type"
+        helpLabel="Help with Company Type"
       >
         <template #content>
           <BusinessTypeHelp />
@@ -80,8 +80,8 @@
       >
         This is a {{ isAmalgamationFilingVertical ? 'vertical' : 'horizontal' }} short form amalgamation
         under section {{ isAmalgamationFilingVertical ? '273' : '274' }} of Business Corporations Act.
-        The amalgamated business will adopt as its notice of articles, the notice of articles of the
-        {{ isAmalgamationFilingVertical ? 'holding' : 'primary' }} business.
+        The amalgamated company will adopt as its notice of articles, the notice of articles of the
+        {{ isAmalgamationFilingVertical ? 'holding' : 'primary' }} company.
       </p>
 
       <ResultingBusinessName class="mt-5" />
@@ -134,7 +134,7 @@ export default class AmalgamationInformation extends Mixins(CommonMixin, NameReq
     'resulting-business-name'
   ]
 
-  /** Whether the Resulting Business Name and Type section is valid. */
+  /** Whether the Resulting Company Name and Type section is valid. */
   get getResultingBusinessNameValid (): boolean {
     return (this.getNameTranslationsValid && !!this.getCorrectNameOption)
   }
