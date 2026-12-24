@@ -191,7 +191,7 @@ for (const test of amalgamationBusinessInfo) {
     it('displays the Amalgamation Businesses section', () => {
       const section = wrapper.findAll('section').at(0)
       expect(section.find('header h2').text()).toBe('Amalgamating Companies')
-      expect(section.find('p').text()).toContain('Add the holding company and the amalgamating companies below.')
+      expect(section.find('p').text()).toContain('Add the parent company and the amalgamating companies below.')
       expect(section.findComponent(AmalgamatingBusinesses).exists()).toBe(true)
       expect(section.findComponent(ConfirmBusinesses).exists()).toBe(true)
     })

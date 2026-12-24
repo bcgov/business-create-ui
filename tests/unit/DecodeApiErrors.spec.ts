@@ -403,7 +403,7 @@ describe('DecodeApiError - amalgamation application', () => {
       'Amalgamating company (BC1234567): BC1234567 is not in good standing.'],
     ['/filing/amalgamationApplication/amalgamatingBusinesses/1',
       'BC7654321 has a draft, pending or future effective filing.',
-      'Holding company (BC7654321): BC7654321 has a draft, pending or future effective filing.'],
+      'Parent company (BC7654321): BC7654321 has a draft, pending or future effective filing.'],
     ['/filing/amalgamationApplication/amalgamatingBusinesses/2',
       'A Foreign Co Ltd foreign corporation cannot be marked as Primary or Holding.',
       'Amalgamating company (Foreign Co Ltd): ' +

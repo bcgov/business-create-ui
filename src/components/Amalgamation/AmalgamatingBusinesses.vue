@@ -52,7 +52,7 @@
           <v-icon v-else>
             mdi-circle-small
           </v-icon>
-          <span class="rule-item-txt">The holding company</span>
+          <span class="rule-item-txt">The parent company</span>
         </li>
 
         <li>

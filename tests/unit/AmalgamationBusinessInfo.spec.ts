@@ -206,20 +206,20 @@ describe('Amalgamation Business Information - vertical amalgamation', () => {
   it('renders office addresses section', () => {
     const section = wrapper.findAll('section').at(0)
     expect(section.find('header h2').text()).toBe('Registered and Records Office Addresses')
-    expect(section.find('header p').text()).toContain('Delivery Addresses of the holding company')
+    expect(section.find('header p').text()).toContain('Delivery Addresses of the parent company')
     // default store state has no adopted offices, so the invalid-addresses warning shows
     const messageBox = section.findComponent(MessageBoxWarning)
     expect(messageBox.exists()).toBe(true)
     const messages = messageBox.props('messages')
     expect(messages[0].prefix).toBe('Incomplete or incorrect Address:')
-    expect(messages[1].message).toContain('open the holding company')
+    expect(messages[1].message).toContain('open the parent company')
     expect(section.findComponent(OfficeAddresses).exists()).toBe(true)
   })
 
   it('renders contact information section', () => {
     const section = wrapper.findAll('section').at(1)
     expect(section.find('header h2').text()).toBe('Registered Office Contact Information')
-    expect(section.find('header p').text()).toContain('The resulting company will use this contact information adopted from the holding company in this')
+    expect(section.find('header p').text()).toContain('The resulting company will use this contact information adopted from the parent company in this')
     expect(wrapper.findComponent(BusinessContactInfo).exists()).toBe(true)
   })
 })

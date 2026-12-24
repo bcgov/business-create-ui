@@ -337,7 +337,7 @@ export default class PeopleAndRoles extends Mixins(PeopleRolesMixin) {
 
   /** The business whose directors a short-form amalgamation adopts. */
   get shortFormBusiness (): string {
-    return this.isAmalgamationFilingHorizontal ? 'primary' : 'holding'
+    return this.isAmalgamationFilingHorizontal ? 'primary' : 'parent'
   }
 
   /** The blurb (a short-form amalgamation names the business whose directors are adopted). */

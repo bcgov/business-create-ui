@@ -95,7 +95,7 @@ const AMALGAMATION_LABELS: Record<string, string> = {
 /** Labels for the roles of an amalgamating business. */
 const AMALGAMATING_BUSINESS_LABELS: Record<string, string> = {
   amalgamating: 'Amalgamating company',
-  holding: 'Holding company',
+  holding: 'Parent company',
   primary: 'Primary company'
 }
 

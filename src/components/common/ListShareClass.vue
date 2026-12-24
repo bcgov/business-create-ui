@@ -279,7 +279,7 @@ export default class ListShareClass extends Vue {
 
   /** The invalid adopted share structure warning messages. */
   get shareWarningMessages (): Array<{ prefix?: string, message: string }> {
-    const business = this.isAmalgamationFilingHorizontal ? 'primary' : 'holding'
+    const business = this.isAmalgamationFilingHorizontal ? 'primary' : 'parent'
     return [
       {
         prefix: 'Incomplete or incorrect shares or share structure:',

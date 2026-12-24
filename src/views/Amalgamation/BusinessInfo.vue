@@ -15,7 +15,7 @@
 
         <p v-if="isAmalgamationFilingHorizontal || isAmalgamationFilingVertical">
           The resulting company will adopt the following Registered Office and Records Office Mailing and
-          Delivery Addresses of the {{ isAmalgamationFilingHorizontal ? 'primary' : 'holding' }} company
+          Delivery Addresses of the {{ isAmalgamationFilingHorizontal ? 'primary' : 'parent' }} company
           in this amalgamation.
         </p>
       </header>
@@ -45,7 +45,7 @@
         >
           <p>
             <strong>Important: </strong>To update the registered office and records office addresses, save
-            this draft application and visit the {{ isAmalgamationFilingHorizontal ? 'primary' : 'holding' }}
+            this draft application and visit the {{ isAmalgamationFilingHorizontal ? 'primary' : 'parent' }}
             company's dashboard. Make the address changes there and come back to this application.
           </p>
         </MessageBox>
@@ -85,7 +85,7 @@
           including sending documents and notifications.
         </p>
         <p v-if="isAmalgamationFilingVertical">
-          The resulting company will use this contact information adopted from the holding company in this
+          The resulting company will use this contact information adopted from the parent company in this
           amalgamation. The BC Business Registry will use this to communicate with the company in the future,
           including sending documents and notifications.
         </p>
@@ -171,7 +171,7 @@ export default class AmalgamationBusinessInfo extends Mixins(CommonMixin) {
 
   /** The invalid adopted addresses warning messages. */
   get addressWarningMessages (): Array<{ prefix?: string, message: string }> {
-    const business = this.isAmalgamationFilingHorizontal ? 'primary' : 'holding'
+    const business = this.isAmalgamationFilingHorizontal ? 'primary' : 'parent'
     return [
       {
         prefix: 'Incomplete or incorrect Address:',
